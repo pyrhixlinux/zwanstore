@@ -1,0 +1,218 @@
+:root{
+  --dark:#0f172a;
+  --soft:#1e293b;
+  --accent:#22c55e;
+  --bg:#f8fafc;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial}
+body{background:var(--bg);color:#111}
+
+/* HEADER */
+.header{
+  background:var(--dark);
+  padding:18px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  color:#fff;
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+/* tombol whatsapp di header */
+.btn-header-wa{
+  color:#fff;
+  text-decoration:none;
+  padding:10px 16px;
+  border-radius:10px;
+  background:rgba(255,255,255,.12);
+  box-shadow:0 6px 16px rgba(0,0,0,.25);
+  transition:.25s;
+}
+
+.btn-header-wa:hover{
+  background:rgba(255,255,255,.2);
+  transform:translateY(-2px);
+}
+
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,var(--soft),#020617);
+  color:#fff;
+  padding:50px 20px;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:clamp(32px, 6vw, 52px);
+  font-weight:800;
+  line-height:1.1;
+  margin-bottom:14px;
+  background:linear-gradient(180deg,#ffffff,#cbd5f5);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  letter-spacing:-0.5px;
+}
+
+.hero p{
+  max-width:560px;
+  margin:0 auto;
+  font-size:15px;
+  line-height:1.7;
+  color:rgba(255,255,255,.75);
+}
+
+/* FILTER */
+.filter{text-align:center;margin:30px}
+.btn-filter{
+  padding:10px 18px;
+  border:none;
+  margin:5px;
+  border-radius:8px;
+  background:#e5e7eb;
+  cursor:pointer;
+  transition:.25s;
+}
+.btn-filter.active{
+  background:var(--dark);
+  color:#fff;
+}
+
+/* PRODUCTS */
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  width: 100%
+}
+
+/* WRAPPER PRODUK - BIAR GAK NGELIAT KE KANAN */
+.produk {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+
+.card{
+  background:#fff;
+  padding:16px;
+  border-radius:14px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+  opacity:0;
+  transform:translateY(14px);
+  transition:.4s ease;
+}
+
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.img-placeholder{
+  height:140px;
+  background:linear-gradient(135deg,#e5e7eb,#cbd5f5);
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  color:#475569;
+  margin-bottom:10px;
+}
+
+.desc{
+  font-size:14px;
+  color:#555;
+  margin:8px 0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* BUTTON */
+.btn-buy{
+  width:100%;
+  padding:12px;
+  background:var(--dark);
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(34,197,94,.25);
+  transition:.25s;
+}
+.btn-buy:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 30px rgba(34,197,94,.35);
+}
+
+/* MODAL */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.5);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+.modal{
+  background:#fff;
+  padding:20px;
+  border-radius:14px;
+  width:90%;
+  max-width:360px;
+  transform:translateY(20px);
+  opacity:0;
+  transition:.3s;
+}
+.modal-image{
+  height:160px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#e5e7eb,#cbd5f5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  letter-spacing:2px;
+  color:#475569;
+  margin-bottom:14px;
+}
+
+.modal.show{
+  transform:translateY(0);
+  opacity:1;
+}
+.modal ul{margin:15px 0;font-size:14px}
+.modal li{margin-bottom:6px}
+.btn-close{
+  margin-top:10px;
+  width:100%;
+  padding:10px;
+  background:#e5e7eb;
+  border:none;
+  border-radius:8px;
+}
+
+@media (min-width: 768px) {
+  .products {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .products {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 26px;
+  }
+}
+body {
+  overflow-x: hidden;
+}
